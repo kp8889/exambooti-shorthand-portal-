@@ -274,6 +274,7 @@ async function publishTest(table,id,kind){try{if(!confirm('क्या इस '
 window.publishTypingTest=id=>publishTest('typing_tests',id,'Typing Test');
 window.publishShorthandTest=id=>publishTest('dictation_tests',id,'Shorthand Test');
 
+
 async function refreshShorthandAdmin(){
 try{
 const {data,error}=await sb.from('dictation_tests')
@@ -290,16 +291,31 @@ const item=t=>'<div class="test"><b>'+esc(t.title)+'</b><br>'+
 '<span class="tag">'+(t.is_published?'Published':'Draft')+'</span>'+
 '<br><button class="secondary" onclick="window.archiveShTest(\''+t.id+'\')">Archive</button>'+
 (t.is_published?'':'<button onclick="window.publishShorthandTest(\''+t.id+'\')">Publish</button>')+
+'<button style="background:#dc2626;color:white" onclick="window.deleteShTest(\''+t.id+'\')">Delete</button>'+
 '</div>';
 
 $('adminShTests').innerHTML='<h3>Shorthand Tests List</h3>'+
 (active.length?active.map(item).join(''):'अभी कोई Shorthand Test नहीं है।')+
 '<h3>Archived Shorthand Tests</h3>'+
 (archived.length?archived.map(t=>'<div class="test"><b>'+esc(t.title)+'</b><br>'+
-'<button onclick="window.restoreShTest(\''+t.id+'\')">Restore</button></div>').join(''):'अभी कोई Archived Test नहीं है।');
+'<button onclick="window.restoreShTest(\''+t.id+'\')">Restore</button>'+
+'<button style="background:#dc2626;color:white" onclick="window.deleteShTest(\''+t.id+'\')">Delete</button></div>').join(''):'अभी कोई Archived Test नहीं है।');
 
 }catch(e){$('adminShTests').textContent='Shorthand list error: '+e.message}
 }
+
+window.deleteShTest=async id=>{
+try{
+if(!confirm('सावधान! इस Shorthand Test, Original Matter और इससे जुड़े सभी पुराने Results को हमेशा के लिए Delete करना है? Student Accounts सुरक्षित रहेंगे।'))return;
+const {error}=await sb.from('dictation_tests').delete().eq('id',id);
+if(error)throw error;
+msg('Shorthand Test, Matter और उसके Results Delete हो गए।',true);
+await refreshShorthandAdmin();
+await refreshShorthandStudent();
+await refreshAdminShResults();
+}catch(e){msg('Delete error: '+e.message)}
+};
+
 
 window.restoreShTest=async id=>{
 try{

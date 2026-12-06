@@ -343,7 +343,10 @@ $('shorthandResultDetails').innerHTML =
   '<p><b>अतिरिक्त शब्द:</b> ' + Number(r.extra_words || 0) + '</p>' +
   '<p><b>Half Errors:</b> ' + Number(r.half_errors || 0) + '</p>' +
   '<p><b>Total Errors:</b> ' + Number(r.actual_errors || 0) + '</p>' +
-  '<p><b>Accuracy:</b> ' + Number(r.accuracy || 0).toFixed(2) + '%</p>' +
+  '<p><b>Accuracy:</b> ' + Number(r.accuracy || 0).toFixed(2) + '%</p>' + '<hr><h3>Student Typed Matter (पूरा लिखा हुआ Matter)</h3>' +
+  '<div style="white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border:1px solid #ccc;border-radius:8px;">' +
+  esc(typed) +
+  '</div>' +
   '<hr>' +
   '<h3>Detailed Mistake Report</h3>' +
   (mistakes.length

@@ -204,7 +204,11 @@ header p {
 <button id="create">Create Student Account</button><div id="list"></div><hr>
 <h2>Shorthand Dictation Test</h2><label>Test का नाम</label><input id="shTitle" placeholder="Dictation Test 001">
 <label>Matter Category / Checking Pattern</label><select id="shCategory"><option value="ssc_stenographer">SSC Matters – General (Full/Half Error Pattern)</option><option value="high_court_legal_strict">High Court Matters – Legal (हर गलती Full Error)</option></select><p class="muted">टेस्ट का checking pattern यहीं चुनें। विद्यार्थी के परिणाम में यही pattern लागू होगा।</p>
-<label>Dictation के शब्द</label><select id="shWords"><option value="400">400–500 Words</option><option value="800">800–1000 Words</option></select>
+<label>Dictation के शब्द</label><select id="shWords">
+<option value="400">400–500 Words</option>
+<option value="600">500–700 Words</option>
+<option value="800">800–1000 Words</option>
+</select>
 <label>Test का समय</label><select id="shDuration"><option value="20">20 Minutes</option><option value="25">25 Minutes</option></select>
 <label>Original Dictation Matter</label><textarea id="shMatter" placeholder="यहाँ English dictation matter पेस्ट करें"></textarea>
 <p class="muted">Original Matter विद्यार्थियों से छिपा रहेगा। पहले Draft बनेगा; फिर नीचे Publish बटन दबाएँ।</p><button id="saveSh">Save Shorthand Test</button><div id="adminShTests"></div><hr>
@@ -253,7 +257,7 @@ function load(){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABL
 function emailFor(v){v=v.trim();return v.includes('@')?v:v.toLowerCase().replace(/[^a-z0-9_-]/g,'')+'@students.exambooti.com'}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function wordCount(s){return s.trim().split(/\s+/).filter(Boolean).length}
-function card(title,words,duration){return '<div class="test"><h3>'+esc(title)+'</h3>'<span class="tag">'+(t.word_count===400?'400–500':t.word_count===600?'500–700':'800–1000')+' Words</span>'+<span class="tag">'+duration+' Minutes</span></div>'}
+function card(title,words,duration){return '<div class="test"><h3>'+esc(title)+'</h3><span class="tag">'+words+' Words</span><span class="tag">'+duration+' Minutes</span></div>'}{return '<div class="test"><h3>'+esc(title)+'</h3>'<span class="tag">'+(t.word_count===400?'400–500':t.word_count===600?'500–700':'800–1000')+' Words</span>'+<span class="tag">'+duration+' Minutes</span></div>'}
 
 $('connect').onclick=()=>{
 if(load()){

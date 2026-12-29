@@ -297,7 +297,7 @@ const active=data.filter(t=>t.is_archived!==true);
 const archived=data.filter(t=>t.is_archived===true);
 
 const item=t=>'<div class="test"><b>'+esc(t.title)+'</b><br>'+
-'<span class="tag">'+t.word_count+' Words</span>'+
+'<span class="tag">'+(t.word_count===400?'400–500':t.word_count===600?'500–700':'800–1000')+' Words</span>'+
 '<span class="tag">'+t.duration_minutes+' Minutes</span>'+
 '<span class="tag">'+(t.is_published?'Published':'Draft')+'</span>'+
 '<br><button class="secondary" onclick="window.archiveShTest(\''+t.id+'\')">Archive</button>'+

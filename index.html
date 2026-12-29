@@ -257,7 +257,7 @@ function load(){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABL
 function emailFor(v){v=v.trim();return v.includes('@')?v:v.toLowerCase().replace(/[^a-z0-9_-]/g,'')+'@students.exambooti.com'}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function wordCount(s){return s.trim().split(/\s+/).filter(Boolean).length}
-function card(title,words,duration){return '<div class="test"><h3>'+esc(title)+'</h3><span class="tag">'+words+' Words</span><span class="tag">'+duration+' Minutes</span></div>'}{return '<div class="test"><h3>'+esc(title)+'</h3>'<span class="tag">'+(t.word_count===400?'400–500':t.word_count===600?'500–700':'800–1000')+' Words</span>'+<span class="tag">'+duration+' Minutes</span></div>'}
+function card(title,words,duration){return '<div class="test"><h3>'+esc(title)+'</h3><span class="tag">'+words+' Words</span><span class="tag">'+duration+' Minutes</span></div>'}{return '<div class="test"><h3>'+esc(title)+'</h3>''<span class="tag">'+t.word_count+' Words</span>'+<span class="tag">'+duration+' Minutes</span></div>'}
 
 $('connect').onclick=()=>{
 if(load()){

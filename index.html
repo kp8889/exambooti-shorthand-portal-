@@ -182,6 +182,146 @@ header p {
   color: #173b70;
   font-weight: bold;
 }
+
+/* EXAMBOOTI PREMIUM LOGIN DESIGN */
+
+#login.login-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  max-width: 1050px;
+  margin: 30px auto;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 15px 45px #173b7030;
+  border: 1px solid #dce6f5;
+}
+
+#login .login-welcome {
+  position: relative;
+  min-height: 490px;
+  background: linear-gradient(145deg, #102c58, #1760b5);
+  color: white;
+  overflow: hidden;
+}
+
+#login .login-welcome img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  opacity: 0.42;
+}
+
+#login .welcome-text {
+  position: relative;
+  z-index: 1;
+  padding: 55px 35px;
+  min-height: 490px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(90deg, #102c58d9, #102c5860);
+}
+
+#login .welcome-text h1 {
+  color: #ffd54a;
+  font-size: 30px;
+  letter-spacing: 2px;
+}
+
+#login .welcome-text h2 {
+  color: white;
+  font-size: 32px;
+  line-height: 1.35;
+  margin: 20px 0;
+}
+
+#login .welcome-text p {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+#login .welcome-text span {
+  color: #ffd54a;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-top: 25px;
+}
+
+#login .login-form {
+  padding: 55px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#login .login-logo {
+  color: #173b70;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+#login .login-form h2 {
+  color: #173b70;
+  font-size: 30px;
+  margin: 25px 0 5px;
+}
+
+#login .login-form p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+#login .login-form label {
+  color: #173b70;
+}
+
+#login .login-form input {
+  border: 1px solid #cbd8e9;
+  padding: 14px;
+  border-radius: 9px;
+}
+
+#login #signin {
+  background: linear-gradient(90deg, #174b91, #2878d0);
+  padding: 15px;
+  border-radius: 9px;
+  margin-top: 22px;
+}
+
+#login #change {
+  margin-top: 12px;
+}
+
+@media(max-width:700px) {
+  #login.login-layout {
+    grid-template-columns: 1fr;
+    margin: 12px auto;
+  }
+
+  #login .login-welcome,
+  #login .welcome-text {
+    min-height: 330px;
+  }
+
+  #login .welcome-text {
+    padding: 30px 24px;
+  }
+
+  #login .welcome-text h2 {
+    font-size: 25px;
+  }
+
+  #login .login-form {
+    padding: 30px 24px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -192,7 +332,28 @@ header p {
 <label>Project URL</label><input id="url" placeholder="https://xxxx.supabase.co">
 <label>Publishable Key</label><input id="key" placeholder="sb_publishable_..."><button id="connect">Connect</button>
 </section>
-<section class="card" id="login"><h2>Login</h2>
+<section id="login" class="login-layout">
+  <div class="login-welcome">
+    <img src="https://raw.githubusercontent.com/kp8889/exambooti-shorthand-portal-/main/Snapchat-1221228679.jpg" alt="Pushpendra">
+    <div class="welcome-text">
+      <h1>EXAMBOOTI</h1>
+      <h2>Dream Big.<br>Prepare Well.<br>Achieve More.</h2>
+      <p>सपने बड़े रखिए, मेहनत ईमानदारी से कीजिए। सफलता जरूर मिलेगी।</p>
+      <span>YOUR SUCCESS JOURNEY STARTS HERE</span>
+    </div>
+  </div>
+  <div class="login-form">
+    <div class="login-logo">EXAMBOOTI</div>
+    <h2>Welcome Back!</h2>
+    <p>Login to continue your learning journey.</p>
+    <label>Student ID या Admin Email</label>
+    <input id="identity" placeholder="ID / Email">
+    <label>Password</label>
+    <input id="password" type="password">
+    <button id="signin">Login</button>
+    <button class="secondary" id="change">Change Setup</button>
+  </div>
+</section><h2>Login</h2>
 <label>Student ID या Admin Email</label><input id="identity" placeholder="ID / Email">
 <label>Password</label><input id="password" type="password"><button id="signin">Login</button><button class="secondary" id="change">Change Setup</button>
 </section>
